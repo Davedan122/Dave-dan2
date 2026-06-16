@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DaveDan</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f9ff;
+    color: #333;
+}
+
+header {
+    background: linear-gradient(135deg, #4CAF50, #2196F3);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+header h1 {
+    font-size: 3rem;
+}
+
+header p {
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
+
+/* MASOT LOGO (DD) WITH ROTATION */
+.mascot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    font-weight: bold;
+    animation: spin 4s linear infinite;
+}
+
+/* rotation animation */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.dd-top {
+    font-size: 70px;
+    color: #FFD54F;
+    line-height: 1;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.dd-bottom {
+    font-size: 70px;
+    color: #ffffff;
+    line-height: 1;
+    margin-top: -15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 40px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h2 {
+    color: #2196F3;
+    margin-bottom: 10px;
+}
+
+.card p {
+    margin-bottom: 15px;
+}
+
+.button {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #FFD54F;
+    color: black;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.button:hover {
+    background: #FFC107;
+}
+
+.verse {
+    background: #fff8e1;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.verse h2 {
+    color: #f57c00;
+}
+
+.verse-box {
+    background: white;
+    padding: 20px;
+    max-width: 700px;
+    margin: 20px auto;
+    border-radius: 15px;
+}
+
+footer {
+    background: #2196F3;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.badges {
+    text-align: center;
+    padding: 40px;
+}
+
+.badges span {
+    font-size: 40px;
+    margin: 10px;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 2rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="mascot">
+        <div class="dd-top">D</div>
+        <div class="dd-bottom">D</div>
+    </div>
+
+    <h1>DaveDan</h1>
+    <p>Learn, Play, and Grow in God's Word!</p>
+</header>
+
+<section class="sections">
+
+    <div class="card">
+        <h2>📖 Bible Stories</h2>
+        <p>Noah's Ark, David & Goliath, Daniel in the Lions' Den, Jonah and the Big Fish.</p>
+        <a href="#" class="button">Read Stories</a>
+    </div>
+
+    <div class="card">
+        <h2>🎮 Games & Activities</h2>
+        <p>Memory games, quizzes, puzzles, and Build Noah's Ark.</p>
+        <a href="#" class="button">Play Games</a>
+    </div>
+
+    <div class="card">
+        <h2>🎨 Coloring Corner</h2>
+        <p>Printable coloring pages and digital coloring tools.</p>
+        <a href="#" class="button">Start Coloring</a>
+    </div>
+
+    <div class="card">
+        <h2>🏆 Rewards</h2>
+        <p>Earn badges for reading, learning verses, and quizzes.</p>
+        <a href="#" class="button">View Badges</a>
+    </div>
+
+    <div class="card">
+        <h2>🎵 Songs & Videos</h2>
+        <p>Children's worship songs and animated Bible stories.</p>
+        <a href="#" class="button">Watch & Listen</a>
+    </div>
+
+    <div class="card">
+        <h2>👨‍👩‍👧 Parent Zone</h2>
+        <p>Lesson plans, printable activities, and progress tracking.</p>
+        <a href="#" class="button">Parent Resources</a>
+    </div>
+
+</section>
+
+<section class="verse">
+
+    <section class="verse">
+    <h2>⭐ Verse of the Week</h2>
+
+    <div class="verse-box">
+        <h3 id="verse-reference"></h3>
+        <p id="verse-text"></p>
+        <br>
+        <p id="verse-explanation"></p>
+Joshua 1:9:
+ Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go.
+    </div>
+</section>
+</section>
+
+<section class="badges">
+    <h2>Adventure Badges</h2>
+    <br>
+    <span>📖</span>
+    <span>⭐</span>
+    <span>🏆</span>
+    <span>🎨</span>
+</section>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All About Me App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #a8e6ff, #ffdaf7);
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    header {
+      background-color: #ff7eb9;
+      color: white;
+      padding: 20px;
+      font-size: 28px;
+    }
+
+    .card {
+      background: white;
+      margin: 20px auto;
+      padding: 20px;
+      width: 80%;
+      max-width: 500px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      color: #ff7eb9;
+    }
+
+    .emoji {
+      font-size: 40px;
+    }
+
+    footer {
+      margin-top: 20px;
+      padding: 10px;
+      background: #333;
+      color: white;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All About Me App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #a8e6ff, #ffdaf7);
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    header {
+      background-color: #ff7eb9;
+      color: white;
+      padding: 20px;
+      font-size: 28px;
+    }
+
+    .card {
+      background: white;
+      margin: 20px auto;
+      padding: 20px;
+      width: 80%;
+      max-width: 500px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      color: #ff7eb9;
+    }
+
+    .emoji {
+      font-size: 40px;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: 2px solid #ff7eb9;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    footer {
+      margin-top: 20px;
+      padding: 10px;
+      background: #333;
+      color: white;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    🌈 All About Me! 
+Lets learn about you! 🌈
+  </header>
+
+  <form action="mailto:945851@g.dentonisd.org" method="POST" enctype="text/plain">
+
+    <div class="card">
+      <div class="emoji">😊</div>
+      <h2>My Name</h2>
+      <input type="text" name="Name" placeholder="Type your name here">
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎂</div>
+      <h2>My Age</h2>
+      <input type="text" name="Age" placeholder="Type your age here">
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎨</div>
+      <h2>My Favorite Things</h2>
+      <input type="text" name="Favorite Things" placeholder="Food, color, hobby...">
+    </div>
+
+    <div class="card">
+      <div class="emoji">🐶</div>
+      <h2>My Favorite Animal</h2>
+      <input type="text" name="Favorite Animal" placeholder="Type animal here">
+    </div>
+
+    <div class="card">
+      <div class="emoji">🚀</div>
+      <h2>My Dream</h2>
+      <input type="text" name="Dream" placeholder="What do you want to be?">
+    </div>
+
+    <button type="submit">📩 Send My Answers</button>
+
+  </form>
+
+  <footer>
+    Made with ❤️ for a kid-friendly app
+  </footer>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+<footer>
+    <p>© 2026 DaveDan</p>
+    <p>Safe • Fun • Family Friendly</p>
+</footer>
+
+</body>
+</html>
